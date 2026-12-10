@@ -260,11 +260,9 @@ export function jumpTo(map: Map, target: Feature) {
   const source = map.getSource('gis')?.serialize() as { data: { features: Feature[] } };
   if (!source)
     return;
-  console.log(source);
   const fullFeature = source.data.features.find(f => f.properties!.id === target.properties!.id);
   if (!fullFeature)
     return;
-  console.log(fullFeature);
   map.fitBounds(bbox(fullFeature), {padding: 40});
 }
 
